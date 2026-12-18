@@ -16,8 +16,8 @@
 
 set -e
 
-PYTHON_VERSION="3.14.8"
-PBS_VERSION="20261003"
+PYTHON_VERSION="3.14.10"
+PBS_VERSION="20261110"
 BASE_URL="https://github.com/astral-sh/python-build-standalone/releases/download/${PBS_VERSION}"
 
 # MinGit (minimal Git for Windows) is bundled on Windows only. ESPHome,
@@ -34,9 +34,9 @@ BASE_URL="https://github.com/astral-sh/python-build-standalone/releases/download
 # encode their build number differently in the tag and the filename (e.g. tag
 # v2.53.0.windows.3 ships MinGit-2.53.0.3-64-bit.zip). All three are rewritten
 # by the nightly `bump_bundle_versions.py --target mingit` job.
-MINGIT_VERSION="2.56.0.2"
-MINGIT_URL="https://github.com/git-for-windows/git/releases/download/v2.56.0.windows.2/MinGit-2.56.0.2-64-bit.zip"
-MINGIT_SHA256="da35e72aa21c005a5a0d298cfbae110bc1609a815730ea0dde84b01a1b3cd3be"
+MINGIT_VERSION="2.56.1.2"
+MINGIT_URL="https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-64-bit.zip"
+MINGIT_SHA256="e9a9cad9be796c049d2bf709aadb728d85615011675b8e0c67548bda66f30d28"
 
 # PortableGit is downloaded (Windows only) solely to harvest a GNU `patch.exe`:
 # MinGit doesn't ship one, but the esphome micro-opus component's ESP-IDF build
@@ -45,8 +45,8 @@ MINGIT_SHA256="da35e72aa21c005a5a0d298cfbae110bc1609a815730ea0dde84b01a1b3cd3be"
 # dir rather than bundling the ~300MB PortableGit tree. Pinned to the same
 # git-for-windows release as MinGit so patch.exe and msys-2.0.dll match, and
 # rewritten alongside MINGIT_* by the nightly `bump_bundle_versions.py` job.
-PORTABLEGIT_URL="https://github.com/git-for-windows/git/releases/download/v2.56.0.windows.2/PortableGit-2.56.0.2-64-bit.7z.exe"
-PORTABLEGIT_SHA256="075e158ef8e1f0ab80b347e245405d3eca735c2dc88fd8e032e137d0ca61f61b"
+PORTABLEGIT_URL="https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/PortableGit-2.56.1.2-64-bit.7z.exe"
+PORTABLEGIT_SHA256="61c3b2828a05e801c8b0f70abfd6df3d8af8c25dfd117d96aadb28f6f326f391"
 
 # ccache is bundled on Windows only. ESPHome's ESP-IDF builds auto-enable ccache
 # when the `ccache` binary is on PATH, which roughly halves repeat-build times;
@@ -59,9 +59,9 @@ PORTABLEGIT_SHA256="075e158ef8e1f0ab80b347e245405d3eca735c2dc88fd8e032e137d0ca61
 # no upstream checksum file (only minisig), so CCACHE_SHA256 is computed from the
 # pinned asset. All three are rewritten by the nightly
 # `bump_bundle_versions.py --target ccache` job.
-CCACHE_VERSION="4.14.1"
-CCACHE_URL="https://github.com/ccache/ccache/releases/download/v4.14.1/ccache-4.14.1-windows-x86_64.zip"
-CCACHE_SHA256="6219f3865ca59aec41ee4b678df171d5d35855ecb2b6dbbbd20690b3a68af7b4"
+CCACHE_VERSION="4.14.4"
+CCACHE_URL="https://github.com/ccache/ccache/releases/download/v4.14.4/ccache-4.14.4-windows-x86_64.zip"
+CCACHE_SHA256="e3084bd3660319dd27d561edb95e33a926b11ca1617985ea50ed8a2ec24fe80e"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
